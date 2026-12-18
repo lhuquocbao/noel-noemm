@@ -75,7 +75,7 @@
         bgMusic.loop = true; bgMusic.volume = 1.0;
 
         const loader = new THREE.TextureLoader();
-        const photoFiles = ['./img1.jpeg', './img2.jpeg', './img3.jpeg', './img4.jpeg', './img5.jpeg'];
+        const photoFiles = ['./img1.jpg', './img2.jpg', './img3.jpg', './img4.jpg', './img5.jpg'];
         const photoTextures = [];
         photoFiles.forEach((f, i) => photoTextures[i] = loader.load(f));
 
@@ -126,9 +126,9 @@
         // 2. Vandiep
         // ==========================================
         const CONFIG = {
-            goldCount: 2000,    // Hạt vàng
-            redCount: 300,      // Số lượng đèn đỏ
-            giftCount: 150,     // Số lượng hộp quà
+            goldCount: 3000,    // Hạt vàng
+            redCount: 500,      // Số lượng đèn đỏ
+            giftCount: 250,     // Số lượng hộp quà
             explodeRadius: 65,  
             photoOrbitRadius: 25,
             treeHeight: 70,
