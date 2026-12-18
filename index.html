@@ -38,6 +38,9 @@ footer{flex:none;position:relative;display:flex;flex-direction:column;align-item
 .letter-paper{position:relative;border-radius:16px;padding:clamp(26px,6vw,46px);background:repeating-linear-gradient(0deg,#00000000 0,#00000000 27px,#d3ad7920 28px,#00000000 29px),radial-gradient(ellipse at 45% 10%,#fff9e7,#f6e7c9 72%,#e5cda2);color:#4b382c;border:1px solid #c69d5e;box-shadow:0 20px 60px #000a,0 0 30px #e8c58b22;animation:letterRise .5s cubic-bezier(.2,.75,.25,1) both}.letter-paper::before{content:'';position:absolute;inset:9px;border:1px solid #b38b4f65;border-radius:10px;pointer-events:none}.paper-star{text-align:center;font-size:26px;line-height:1;color:#a86d3c;margin:0 0 12px}.paper-kicker{text-align:center;color:#98613c;letter-spacing:.18em;text-transform:uppercase;font-size:10px;margin:0 0 14px}.paper-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;font-size:clamp(30px,7vw,42px);line-height:1.1;color:#8c3b3a;margin:0 0 20px}.letter-message{font-family:Georgia,'Times New Roman',serif;font-size:clamp(17px,4.2vw,19px);line-height:1.7;overflow-wrap:anywhere}.letter-message p{margin:0 0 15px}.paper-signature{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:24px;color:#8c3b3a;text-align:right;margin:24px 0 0;overflow-wrap:anywhere}.paper-rule{width:95px;height:1px;margin:19px auto 0;background:linear-gradient(90deg,transparent,#be9860,transparent)}.paper-end{display:block;text-align:center;color:#98613c;font-size:15px;margin-top:8px}.letter-paper:focus{outline:none}@keyframes letterRise{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes glint{0%,100%{opacity:.4;transform:scale(.87)}50%{opacity:1;transform:scale(1.14)}}
 @media(max-width:460px){.controls{gap:2px;padding:4px;max-width:100%}.control{font-size:11px;gap:4px;padding:8px 9px;min-height:38px}.control span{font-size:14px}.letter-closed{padding:35px 15px 24px}.letter-paper{padding:36px 22px 25px}.letter-close{top:12px;right:12px}.letter-message{font-size:17px;line-height:1.6}}@media(max-width:350px){.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,270px)}.control{padding:8px 12px}}
 
+
+.letter-gesture-hint{font-size:12px;color:#e6d7ad;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;text-align:center;line-height:1.4}.letter-gesture-hint::before{content:'✦';color:#ffdb83;text-shadow:0 0 8px #ffcf79}.envelope .envelope-flap{transform-origin:top center;backface-visibility:hidden;transition:transform .52s cubic-bezier(.2,.65,.2,1),filter .3s}.envelope .seal{transition:transform .3s,opacity .28s}.envelope .envelope-paper{transition:transform .5s .12s cubic-bezier(.2,.75,.2,1)}.letter-closed.unsealing .envelope-flap{transform:perspective(600px) rotateX(180deg);filter:none}.letter-closed.unsealing .seal{opacity:0;transform:translate(-50%,-70%) scale(.55)}.letter-closed.unsealing .envelope-paper{transform:translateY(-37%) rotate(-2deg);z-index:2}.letter-closed.unsealing .envelope{animation:envelopeLight .7s ease-out both}.letter-closed.unsealing .letter-open-label{opacity:.75}.letter-closed.unsealing .envelope-glint{animation:openingGlint .7s ease-out both}.letter-closed.unsealing .envelope-glint.two{animation-delay:.06s}.letter-closed.unsealing .envelope-glint.three{animation-delay:.12s}@keyframes envelopeLight{0%{box-shadow:0 15px 32px #0008,0 0 35px #dcac5347}50%{box-shadow:0 15px 32px #0008,0 0 70px #ffd88b9c}100%{box-shadow:0 15px 32px #0008,0 0 35px #dcac5347}}@keyframes openingGlint{0%{opacity:.5;transform:scale(.7)}40%{opacity:1;transform:scale(2)}100%{opacity:0;transform:scale(2.5)}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -54,7 +57,7 @@ footer{flex:none;position:relative;display:flex;flex-direction:column;align-item
 <div id="photoView" class="photo-view" hidden><button id="prevPhoto" class="arrow" aria-label="Ảnh trước">‹</button><div class="photo-frame"><div class="photo-mat"><img id="bigPhoto" alt="Ảnh kỷ niệm"><div id="photoMissing" class="photo-missing" hidden></div></div><span id="photoCount" class="photo-count"></span></div><button id="nextPhoto" class="arrow" aria-label="Ảnh tiếp theo">›</button><button id="closePhoto" class="close-photo" aria-label="Đóng ảnh">×</button></div>
 <div id="toast" class="status-toast" role="status" hidden></div>
 </section>
-<footer><div id="mode" class="mode" aria-live="polite">Cây thông Giáng sinh</div><div class="controls" role="group" aria-label="Điều khiển hiệu ứng"><button id="treeBtn" class="control active" aria-pressed="true"><span>🎄</span> Cây thông</button><button id="explodeBtn" class="control" aria-pressed="false"><span>✨</span> Bung quà</button><button id="photoBtn" class="control" aria-pressed="false"><span>♡</span> Xem ảnh</button><button type="button" id="letterBtn" class="control letter-control" aria-haspopup="dialog"><span>💌</span> Lá thư</button></div><p class="guide"><b>✊ Nắm:</b> Thu cây &nbsp;·&nbsp; <b>🖐 Xòe:</b> Bung quà &nbsp;·&nbsp; <b>👌 Chụm:</b> Xem ảnh</p></footer>
+<footer><div id="mode" class="mode" aria-live="polite">Cây thông Giáng sinh</div><div class="controls" role="group" aria-label="Điều khiển hiệu ứng"><button id="treeBtn" class="control active" aria-pressed="true"><span>🎄</span> Cây thông</button><button id="explodeBtn" class="control" aria-pressed="false"><span>✨</span> Bung quà</button><button id="photoBtn" class="control" aria-pressed="false"><span>♡</span> Xem ảnh</button><button type="button" id="letterBtn" class="control letter-control" aria-haspopup="dialog"><span>💌</span> Lá thư</button></div><p class="guide"><b>✊ Nắm:</b> Thu cây &nbsp;·&nbsp; <b>🖐 Xòe:</b> Bung quà &nbsp;·&nbsp; <b>👌 Chụm:</b> Xem ảnh &nbsp;·&nbsp; <b>🫶 Trái tim / ✌ V:</b> Lá thư</p></footer>
 </main>
 
 <dialog id="letterDialog" class="letter-dialog" aria-label="Lá thư Giáng sinh">
@@ -67,6 +70,7 @@ footer{flex:none;position:relative;display:flex;flex-direction:column;align-item
         <span class="envelope" aria-hidden="true"><span class="envelope-paper"></span><span class="envelope-side"></span><span class="envelope-bottom"></span><span class="envelope-flap"></span><span class="seal">✦</span><span class="envelope-glint one">✧</span><span class="envelope-glint two">✦</span><span class="envelope-glint three">✧</span></span>
         <span class="letter-open-label">Mở thư ♡</span>
       </button>
+      <p id="letterGestureHint" class="letter-gesture-hint" aria-live="polite" hidden>Chụm ngón cái và ngón trỏ để mở thư.</p>
     </section>
     <article id="letterPaper" class="letter-paper" tabindex="-1" hidden>
       <p class="paper-star" aria-hidden="true">✦</p>
@@ -89,7 +93,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAU=Math.PI*2, rand=(a,b)=>a+Math.random()*(b-a), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let W=1,H=1,DPR=1,unit=1,centerY=0,angle=0,rotationTarget=null,state='TREE',selected=0,mix=0,lastTime=performance.now(),photoAngle=0;
 const particles=[],snow=[],stars=[],cards=[],sparkles=[];
-let lastGesture=0,manualUntil=0,gestureCandidate='',gestureFrames=0;
+let lastGesture=0,manualUntil=0,gestureCandidate='',gestureFrames=0,gestureSince=0;
 let toastTimer;
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
 function sprite(color,center='#fff8dd',cross=false){const c=document.createElement('canvas');c.width=c.height=80;const p=c.getContext('2d'),g=p.createRadialGradient(40,40,0,40,40,40);g.addColorStop(0,center);g.addColorStop(.08,center);g.addColorStop(.21,color);g.addColorStop(.45,color+'55');g.addColorStop(1,color+'00');p.fillStyle=g;p.fillRect(0,0,80,80);if(cross){p.strokeStyle=center;p.lineWidth=1.2;p.beginPath();p.moveTo(40,9);p.lineTo(40,71);p.moveTo(9,40);p.lineTo(71,40);p.stroke()}return c}
@@ -131,22 +135,47 @@ photoFiles.forEach((file,i)=>{const card=document.createElement('button');card.c
 const LETTER = {
   greeting: 'To my dearest love,',
   paragraphs: [
-    'Merry Christmas, my sweetheart! You are the warmth in my coldest days, the light in my darkest nights, and the sweetest gift life has given me..',
-    'I am so grateful for every moment we share, and I look forward to creating many more beautiful memories together. May this holiday season bring you as much happiness and love as you have brought into my life.',
-    'I love you more than words can say. Merry Christmas, my favorite person! '
+    'Merry Christmas, my sweetheart! You are the warmth in my coldest days, the light in my darkest nights, and the sweetest gift life has given me.',
+    'I hope this Christmas brings you endless happiness, beautiful memories, and all the love you deserve. No matter how many winters pass, I hope we will always find warmth in each other’s arms.',
+    'If I could make one Christmas wish, it would be to spend every Christmas from now on with you.',
+    'I love you more than words can say. Merry Christmas, my favorite person! 🎄❤️'
   ],
-  signature: 'Merry Christmas! ♡'
+  signature: 'With love ♡'
 };
 const letterDialog = $('letterDialog');
 $('letterGreeting').textContent=LETTER.greeting;
 LETTER.paragraphs.forEach(text=>{const p=document.createElement('p');p.textContent=text;$('letterMessage').append(p)});
 $('letterSignature').textContent=LETTER.signature;
-function openLetter(){if(letterDialog.open)return;rotationTarget=null;$('letterClosed').hidden=false;$('letterPaper').hidden=true;letterDialog.showModal();$('openEnvelope').focus()}
-function revealLetter(){if(!letterDialog.open||!$('letterPaper').hidden)return;$('letterClosed').hidden=true;$('letterPaper').hidden=false;letterDialog.scrollTop=0;$('letterPaper').focus({preventScroll:true})}
-function closeLetter(){if(letterDialog.open)letterDialog.close()}
+let letterOpening=false,letterRevealTimer=null,letterOpenedAt=0;
+function setLabel(element,value){if(element.textContent!==value)element.textContent=value}
+function resetGesture(){gestureCandidate='';gestureFrames=0;gestureSince=0}
+function resetEnvelope(){clearTimeout(letterRevealTimer);letterRevealTimer=null;letterOpening=false;$('letterClosed').classList.remove('unsealing');$('openEnvelope').disabled=false;$('openEnvelope').querySelector('.letter-open-label').textContent='Mở thư ♡'}
+function openLetter(){
+  if(letterDialog.open)return;
+  resetEnvelope();resetGesture();rotationTarget=null;letterOpenedAt=performance.now();
+  $('letterClosed').hidden=false;$('letterPaper').hidden=true;
+  $('letterGestureHint').hidden=!camActive;
+  setLabel($('letterGestureHint'),'Chụm ngón cái và ngón trỏ để mở thư.');
+  letterDialog.showModal();$('openEnvelope').focus();
+}
+function revealLetter(){
+  if(!letterDialog.open||!$('letterPaper').hidden||letterOpening)return;
+  letterOpening=true;resetGesture();
+  $('letterClosed').classList.add('unsealing');$('openEnvelope').disabled=true;
+  $('openEnvelope').querySelector('.letter-open-label').textContent='Đang mở thư…';
+  setLabel($('letterGestureHint'),'Đang mở phong thư ✨');
+  burst();
+  letterRevealTimer=setTimeout(()=>{
+    letterRevealTimer=null;letterOpening=false;
+    if(!letterDialog.open)return;
+    $('letterClosed').hidden=true;$('letterPaper').hidden=false;
+    letterDialog.scrollTop=0;$('letterPaper').focus({preventScroll:true});
+  },reduced?20:720);
+}
+function closeLetter(){if(letterDialog.open){resetEnvelope();letterDialog.close()}}
 $('letterBtn').onclick=openLetter;$('openEnvelope').onclick=revealLetter;$('closeLetter').onclick=closeLetter;
 letterDialog.addEventListener('click',event=>{if(event.target===letterDialog)closeLetter()});
-letterDialog.addEventListener('close',()=>{manualUntil=performance.now()+1700;gestureFrames=0;gestureCandidate='';$('letterBtn').focus()});
+letterDialog.addEventListener('close',()=>{resetEnvelope();manualUntil=performance.now()+1700;lastGesture=performance.now();resetGesture();$('letterBtn').focus()});
 
 $('treeBtn').onclick=()=>setState('TREE');$('explodeBtn').onclick=()=>setState('EXPLODE');$('photoBtn').onclick=()=>setState('PHOTO');$('prevPhoto').onclick=()=>showPhoto(selected-1);$('nextPhoto').onclick=()=>showPhoto(selected+1);$('closePhoto').onclick=()=>setState('EXPLODE');
 $('musicBtn').onclick=async()=>{if(music.paused){try{await music.play()}catch(e){toast('Không phát được audio.mp3. Hãy kiểm tra tệp nhạc trong thư mục dự án.')}}else music.pause()};function musicUI(){const on=!music.paused;$('musicBtn').setAttribute('aria-pressed',String(on));$('musicBtn').querySelector('span').textContent=on?'Tắt nhạc':'Bật nhạc'}music.addEventListener('play',musicUI);music.addEventListener('pause',musicUI);
@@ -154,10 +183,69 @@ let dragging=false,startX=0;canvas.addEventListener('pointerdown',e=>{dragging=t
 // MediaPipe: tải theo yêu cầu, camera chỉ bật khi người dùng đồng ý.
 let hands=null,stream=null,camActive=false,camStarting=false,camGeneration=0;
 function loadHands(){if(window.Hands)return Promise.resolve();return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';const timeout=setTimeout(()=>{script.remove();reject(new Error('timeout'))},20000);script.onload=()=>{clearTimeout(timeout);window.Hands?resolve():reject(new Error('missing Hands'))};script.onerror=()=>{clearTimeout(timeout);script.remove();reject(new Error('load error'))};document.head.appendChild(script)})}
-function handResults(results){if(!camActive)return;const cv=$('cameraPreview'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);if(results.image)cx.drawImage(results.image,0,0,cv.width,cv.height);if(letterDialog.open)return;const lm=results.multiHandLandmarks?.[0];if(!lm){$('cameraLabel').textContent='Chưa thấy bàn tay';gestureCandidate='';gestureFrames=0;rotationTarget=null;return}$('cameraLabel').textContent='Đã nhận diện tay';const dist=(a,b)=>Math.hypot(lm[a].x-lm[b].x,lm[a].y-lm[b].y);const palm=Math.max(.035,dist(0,9));const extension=[8,12,16,20].filter((tip,i)=>dist(tip,0)>dist([6,10,14,18][i],0)*1.13).length;let candidate=extension===0?'TREE':dist(4,8)/palm<.31?'PHOTO':extension<=1?'TREE':'EXPLODE';if(candidate===gestureCandidate)gestureFrames++;else{gestureCandidate=candidate;gestureFrames=1}const now=performance.now();if(now>manualUntil){if(state==='EXPLODE'&&candidate==='EXPLODE'){rotationTarget=(.5-lm[9].x)*TAU*1.7;selectCard(clamp(Math.floor((1-lm[9].x)*photoFiles.length),0,photoFiles.length-1))}if(gestureFrames>=3&&candidate!==state&&now-lastGesture>650){lastGesture=now;setState(candidate,false)}}}
-function cameraUI(on){$('camBtn').setAttribute('aria-pressed',String(on));$('camBtn').querySelector('span').textContent=on?'Tắt camera':'Bật camera';$('cameraWrap').hidden=!on}
+// Nhận diện cử chỉ. MediaPipe cung cấp 21 điểm mốc trên mỗi bàn tay.
+// Hệ số 4/3 bù tỷ lệ khung camera để khoảng cách không bị méo.
+function landmarkDistance(a,b){return Math.hypot((a.x-b.x)*4/3,a.y-b.y)}
+function palmSize(lm){return Math.max(.035,landmarkDistance(lm[0],lm[9]))}
+function isPinch(lm){const palm=palmSize(lm);return landmarkDistance(lm[4],lm[8])/palm<.34&&landmarkDistance(lm[8],lm[0])/palm>.78}
+function extendedFinger(lm,tip,pip,mcp){
+  const a=lm[tip],b=lm[pip],c=lm[mcp];
+  const ux=(a.x-b.x)*4/3,uy=a.y-b.y,vx=(c.x-b.x)*4/3,vy=c.y-b.y;
+  const cosine=(ux*vx+uy*vy)/Math.max(.000001,Math.hypot(ux,uy)*Math.hypot(vx,vy));
+  return cosine<-.65&&landmarkDistance(a,lm[0])>landmarkDistance(b,lm[0])*1.05;
+}
+function isPeace(lm){
+  const index=extendedFinger(lm,8,6,5),middle=extendedFinger(lm,12,10,9),ring=extendedFinger(lm,16,14,13),pinky=extendedFinger(lm,20,18,17);
+  return index&&middle&&!ring&&!pinky&&!isPinch(lm)&&landmarkDistance(lm[8],lm[12])>palmSize(lm)*.13;
+}
+function isHeart(pair){
+  if(pair.length!==2)return false;const [a,b]=pair,scale=(palmSize(a)+palmSize(b))/2;
+  const indexGap=landmarkDistance(a[8],b[8]),thumbGap=landmarkDistance(a[4],b[4]);
+  const palms=landmarkDistance(a[9],b[9]);
+  const indexMid={x:(a[8].x+b[8].x)/2,y:(a[8].y+b[8].y)/2},thumbMid={x:(a[4].x+b[4].x)/2,y:(a[4].y+b[4].y)/2};
+  const height=thumbMid.y-indexMid.y;
+  return indexGap<scale*.73&&thumbGap<scale*.80&&palms>scale*.65&&palms<scale*3.4&&height>scale*.22&&height<scale*2.25&&Math.abs(thumbMid.x-indexMid.x)*4/3<scale*.80;
+}
+function stableGesture(candidate,now,frames=3,hold=140){
+  if(candidate!==gestureCandidate){gestureCandidate=candidate;gestureFrames=1;gestureSince=now}else gestureFrames++;
+  return gestureFrames>=frames&&now-gestureSince>=hold;
+}
+function handResults(results){
+  if(!camActive)return;
+  const cv=$('cameraPreview'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);if(results.image)cx.drawImage(results.image,0,0,cv.width,cv.height);
+  const list=results.multiHandLandmarks||[],now=performance.now();
+  // Modal thư ưu tiên cử chỉ riêng, không chuyển cây thông/ảnh khi đang đọc.
+  if(letterDialog.open){
+    if(!$('letterPaper').hidden||letterOpening)return;
+    const pinching=list.length===1&&isPinch(list[0]);
+    const stable=stableGesture(pinching?'OPEN_ENVELOPE':'WAIT_LETTER',now,3,150);
+    setLabel($('letterGestureHint'),pinching?'👌 Giữ chụm ngón một chút…':'Chụm ngón cái và ngón trỏ để mở thư.');
+    if(pinching&&stable&&now-letterOpenedAt>450)revealLetter();
+    return;
+  }
+  if(!list.length){setLabel($('cameraLabel'),'Chưa thấy bàn tay');resetGesture();rotationTarget=null;return}
+  // Trái tim bằng hai tay hoặc chữ V một tay đều gọi phong thư.
+  const heart=isHeart(list),peace=list.length===1&&isPeace(list[0]);
+  if(heart||peace){
+    const ready=stableGesture('LETTER',now,4,210);
+    setLabel($('cameraLabel'),heart?'🫶 Giữ hình trái tim…':'✌ Giữ chữ V…');rotationTarget=null;
+    if(ready&&now>manualUntil&&now-lastGesture>700){lastGesture=now;openLetter()}
+    return;
+  }
+  if(list.length>1){setLabel($('cameraLabel'),'Chạm ngón thành trái tim');resetGesture();rotationTarget=null;return}
+  const lm=list[0],dist=(a,b)=>landmarkDistance(lm[a],lm[b]);
+  const extension=[8,12,16,20].filter((tip,i)=>dist(tip,0)>dist([6,10,14,18][i],0)*1.13).length;
+  const candidate=extension===0?'TREE':isPinch(lm)?'PHOTO':extension<=1?'TREE':'EXPLODE';
+  const ready=stableGesture(candidate,now);
+  setLabel($('cameraLabel'),candidate==='TREE'?'✊ Thu cây':candidate==='PHOTO'?'👌 Xem ảnh':'🖐 Bung quà');
+  if(now>manualUntil){
+    if(state==='EXPLODE'&&candidate==='EXPLODE'){rotationTarget=(.5-lm[9].x)*TAU*1.7;selectCard(clamp(Math.floor((1-lm[9].x)*photoFiles.length),0,photoFiles.length-1))}
+    if(ready&&candidate!==state&&now-lastGesture>650){lastGesture=now;setState(candidate,false)}
+  }
+}
+function cameraUI(on){$('camBtn').setAttribute('aria-pressed',String(on));$('camBtn').querySelector('span').textContent=on?'Tắt camera':'Bật camera';$('cameraWrap').hidden=!on;$('letterGestureHint').hidden=!on;if(!on)resetGesture()}
 async function stopCamera(){camGeneration++;camActive=false;rotationTarget=null;if(stream)stream.getTracks().forEach(track=>track.stop());stream=null;$('video').srcObject=null;cameraUI(false);if(hands){const old=hands;hands=null;try{await old.close()}catch{}}}
-async function startCamera(){if(camActive){await stopCamera();return}if(camStarting)return;camStarting=true;$('camBtn').disabled=true;$('camBtn').querySelector('span').textContent='Đang tải…';const generation=++camGeneration;try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('secure context');stream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240,facingMode:'user'},audio:false});await loadHands();const v=$('video');v.srcObject=stream;await v.play();hands=new window.Hands({locateFile:file=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.55,minTrackingConfidence:.55});hands.onResults(handResults);camActive=true;cameraUI(true);async function loop(){if(!camActive||generation!==camGeneration)return;try{if(v.readyState>=2&&hands)await hands.send({image:v})}catch(e){await stopCamera();toast('Camera bị gián đoạn. Bạn vẫn có thể dùng các nút điều khiển.');return}if(camActive&&generation===camGeneration)setTimeout(loop,65)}loop()}catch(e){await stopCamera();toast('Không bật được camera. Hãy mở bằng Live Server, cho phép camera và kiểm tra mạng.')}finally{camStarting=false;$('camBtn').disabled=false;cameraUI(camActive)}}
+async function startCamera(){if(camActive){await stopCamera();return}if(camStarting)return;camStarting=true;$('camBtn').disabled=true;$('camBtn').querySelector('span').textContent='Đang tải…';const generation=++camGeneration;try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('secure context');stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:480},height:{ideal:360},facingMode:'user'},audio:false});await loadHands();const v=$('video');v.srcObject=stream;await v.play();hands=new window.Hands({locateFile:file=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`});hands.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.55,minTrackingConfidence:.55});hands.onResults(handResults);camActive=true;cameraUI(true);async function loop(){if(!camActive||generation!==camGeneration)return;try{if(v.readyState>=2&&hands)await hands.send({image:v})}catch(e){await stopCamera();toast('Camera bị gián đoạn. Bạn vẫn có thể dùng các nút điều khiển.');return}if(camActive&&generation===camGeneration)setTimeout(loop,65)}loop()}catch(e){await stopCamera();toast('Không bật được camera. Hãy mở bằng Live Server, cho phép camera và kiểm tra mạng.')}finally{camStarting=false;$('camBtn').disabled=false;cameraUI(camActive)}}
 $('camBtn').onclick=startCamera;window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(track=>track.stop())});requestAnimationFrame(animate);
 </script>
 </body>
